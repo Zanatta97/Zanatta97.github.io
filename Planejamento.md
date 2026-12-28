@@ -16,14 +16,15 @@ Site-currículo de Samuel Zanatta, desenvolvedor back-end .NET vindo do suporte 
 
 ## Arquitetura
 
-Site estático, sem camadas. Estrutura **prevista, ainda não criada**:
+Site estático, sem camadas. Estrutura:
 
 ```text
 index.html            página em pt-BR
 en/index.html         página em inglês
 404.html              página de erro
 assets/css/style.css  estilo único, compartilhado pelos dois idiomas
-assets/img/           imagens
+assets/fonts/         fonte National Park (woff2) e a licença OFL
+assets/img/           favicon e imagens de compartilhamento
 ```
 
 ## Bilíngue
@@ -46,11 +47,17 @@ Os projetos em destaque são contados como um chamado: **problema, diagnóstico,
 
 ## Visual e acessibilidade
 
-- Fundo claro e uma única cor de destaque, azul-petróleo.
-- Tema escuro via `prefers-color-scheme`.
-- Responsivo.
-- CSS de impressão que gera o currículo em PDF pelo navegador.
-- Sem animação de abertura; respeitar `prefers-reduced-motion`.
+Conceito: **prancha técnica**. O software é apresentado como desenho de projeto, com moldura, cotas, carimbo e vistas.
+
+- Paleta única, sem tema claro e escuro: fundo `#0c3d4b`, malha `#165161` (16px) e `#1f6476` (80px), traço `#a9dbe5`, texto `#f1fafb` e `#d5edf2`.
+- Amarelo `#f2c14e` só para cotas, ligações e estados interativos.
+- Fundo sólido atrás de texto, para a malha não atrapalhar a leitura. Cantos retos.
+- Fonte National Park (licença OFL), servida de `assets/fonts/`.
+- Desenhos em SVG dentro do HTML. Um diagrama próprio por projeto em destaque, com `title` e `desc` no idioma da página.
+- Não inventar número de prancha, escala, revisão ou medida nos desenhos.
+- Movimento só em CSS, ligado à rolagem, ao hover e ao foco. O estado padrão é sempre completo e visível. Sem animação de abertura; tudo desligado em `prefers-reduced-motion`.
+- Responsivo a partir de 320px, com texto de diagrama nunca abaixo de 12px.
+- Impressão em papel branco, sem malha nem desenhos, em até 2 páginas A4.
 - Contraste AA, foco visível e HTML semântico.
 
 ## Conteúdo

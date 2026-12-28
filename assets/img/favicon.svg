@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Camadas em vista explodida, como no diagrama do Fullset. -->
+  <rect width="32" height="32" fill="#0c3d4b"/>
+  <path fill="#0c3d4b" stroke="#a9dbe5" stroke-width="2" stroke-linejoin="round" d="M16 16l11 6-11 6-11-6z"/>
+  <path stroke="#f2c14e" stroke-width="2" d="M5 10v12M27 10v12"/>
+  <path fill="#1f6476" stroke="#f1fafb" stroke-width="2" stroke-linejoin="round" d="M16 4l11 6-11 6-11-6z"/>
+</svg>
