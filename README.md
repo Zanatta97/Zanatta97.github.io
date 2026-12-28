@@ -2,25 +2,26 @@
 
 Site-currículo bilíngue (pt-BR e inglês) de Samuel Zanatta, desenvolvedor back-end .NET.
 
-**Situação:** em planejamento; as páginas ainda não foram criadas.
+**Situação:** páginas criadas, ainda não publicadas.
 
 ## Stack
 
 HTML e CSS puros, sem build e sem dependências. Hospedagem prevista no GitHub Pages: <https://zanatta97.github.io/>.
 
-## Estrutura prevista
+## Estrutura
 
 ```text
 index.html            página em pt-BR
 en/index.html         página em inglês
 404.html              página de erro
 assets/css/style.css  estilo
-assets/img/           imagens
+assets/fonts/         fonte National Park e licença
+assets/img/           favicon e imagens de compartilhamento
 ```
 
 ## Como abrir localmente
 
-Não há nada para instalar. Quando as páginas existirem, clone o repositório e abra `index.html` no navegador.
+Não há nada para instalar. Clone o repositório e abra `index.html` no navegador.
 
 ## Decisões
 

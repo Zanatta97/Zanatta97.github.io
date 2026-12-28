@@ -1,0 +1,1490 @@
+/* Estilo único das duas versões do site (pt-BR e inglês) e da página 404.
+   Conceito: prancha técnica. O software é apresentado como desenho de projeto. */
+
+/* National Park, licença SIL OFL 1.1 (assets/fonts/OFL.txt). */
+@font-face {
+  font-family: "National Park";
+  src: url("../fonts/national-park-variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0c3d4b;
+  --grid-fine: #165161;
+  --grid-major: #1f6476;
+  --stroke: #a9dbe5;
+  --text: #f1fafb;
+  --text-soft: #d5edf2;
+  /* Amarelo: só cotas, ligações e estados interativos. */
+  --mark: #f2c14e;
+
+  --font: "National Park", "DIN Alternate", Bahnschrift, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --page: 76rem;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --pad: clamp(1rem, 3vw, 2.5rem);
+
+  /* Linha de cota com seta: apontando para a esquerda e para a direita. */
+  --arrow-left: polygon(0 50%, 12px 0, 12px calc(50% - 0.75px), 100% calc(50% - 0.75px), 100% calc(50% + 0.75px), 12px calc(50% + 0.75px), 12px 100%);
+  --arrow-right: polygon(100% 50%, calc(100% - 12px) 0, calc(100% - 12px) calc(50% - 0.75px), 0 calc(50% - 0.75px), 0 calc(50% + 0.75px), calc(100% - 12px) calc(50% + 0.75px), calc(100% - 12px) 100%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  color: var(--text-soft);
+  font: 400 1.0625rem/1.6 var(--font);
+  overflow-wrap: break-word;
+  /* Papel milimetrado: malha maior de 80px sobre malha fina de 16px. */
+  background:
+    linear-gradient(var(--grid-major) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(var(--grid-fine) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, var(--grid-fine) 1px, transparent 1px) 0 0 / 16px 16px,
+    var(--bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+a {
+  color: var(--text);
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+a:hover {
+  color: var(--mark);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mark);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -6rem;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  background: var(--mark);
+  color: var(--bg);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  color: var(--bg);
+}
+
+/* Desenhos: todos os SVG usam estas penas. */
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--stroke);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.drawing .solid {
+  fill: var(--bg);
+}
+
+.drawing .side {
+  fill: var(--grid-fine);
+}
+
+.drawing .flat {
+  stroke: none;
+}
+
+.drawing .thin {
+  stroke-width: 0.9;
+}
+
+.drawing .axis {
+  stroke-width: 0.9;
+  stroke-dasharray: 14 4 3 4;
+}
+
+.drawing .link {
+  stroke: var(--mark);
+  stroke-dasharray: 7 5;
+  transition: stroke-dashoffset 0.9s ease-out;
+}
+
+.drawing .dim,
+.drawing .hand {
+  stroke: var(--mark);
+}
+
+.drawing .hand {
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.drawing .tip,
+.drawing .hub {
+  fill: var(--mark);
+  stroke: none;
+}
+
+.drawing .dot {
+  fill: var(--stroke);
+  stroke: none;
+}
+
+.drawing text {
+  fill: var(--text-soft);
+  stroke: none;
+  font: 400 16.5px var(--font);
+}
+
+.drawing .big {
+  fill: var(--text);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+/* Navegação */
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  padding-block: 0.75rem;
+}
+
+/* No celular o link de idioma divide a linha com os outros. */
+.site-nav ul {
+  display: contents;
+}
+
+.site-nav .lang-link {
+  margin-left: auto;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav .lang-link {
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+}
+
+/* Topo: a prancha. Moldura dupla, com marcas de centro nos quatro lados. */
+
+.intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-content: space-between;
+  min-height: min(calc(100vh - 5.25rem), 60rem);
+  min-height: min(calc(100svh - 5.25rem), 60rem);
+  padding: var(--pad) var(--pad) 0;
+  border: 2px solid var(--stroke);
+  outline: 1px solid var(--stroke);
+  outline-offset: 5px;
+  background:
+    linear-gradient(var(--stroke), var(--stroke)) 50% 0 / 2px 14px no-repeat,
+    linear-gradient(var(--stroke), var(--stroke)) 0 50% / 14px 2px no-repeat,
+    linear-gradient(var(--stroke), var(--stroke)) 100% 50% / 14px 2px no-repeat;
+}
+
+.nameplate {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.intro h1 {
+  font-size: clamp(3.75rem, 11.2vw, 9.5rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+/* Cota sob o nome: linhas de chamada nas pontas e o cargo no meio. */
+.role {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-block: 0.75rem;
+  border-inline: 1px solid var(--mark);
+  color: var(--text);
+  font-size: clamp(1.125rem, 0.9rem + 1.3vw, 1.75rem);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.role::before,
+.role::after {
+  content: "";
+  flex: 1 1 1.25rem;
+  min-width: 1.25rem;
+  height: 9px;
+  background: var(--mark);
+}
+
+.role::before {
+  clip-path: var(--arrow-left);
+}
+
+.role::after {
+  clip-path: var(--arrow-right);
+}
+
+.hook {
+  max-width: 26rem;
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  background: var(--bg);
+}
+
+.contact-list {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1rem;
+  background: var(--bg);
+}
+
+.contact-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+}
+
+.part {
+  display: none;
+}
+
+/* Carimbo da prancha. */
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  margin-inline: calc(var(--pad) * -1);
+  border-top: 2px solid var(--stroke);
+  background: var(--bg);
+}
+
+.summary > div {
+  padding: 0.625rem 0.25rem 0.75rem var(--pad);
+}
+
+.summary > div:first-child,
+.summary > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.summary > div:nth-child(2),
+.summary > div:nth-child(3) {
+  border-block: 1px solid var(--stroke);
+}
+
+.summary > div:nth-child(2) {
+  border-right: 1px solid var(--stroke);
+}
+
+.summary dt {
+  color: var(--stroke);
+  font-size: 0.875rem;
+}
+
+.summary dd {
+  color: var(--text);
+  line-height: 1.35;
+}
+
+/* Seções */
+
+.section {
+  padding-top: clamp(4.5rem, 10vw, 8rem);
+}
+
+.section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2.125rem, 1.5rem + 2.8vw, 3.75rem);
+  font-weight: 300;
+}
+
+.section > h2::after {
+  content: "";
+  flex: 1;
+  height: 13px;
+  background:
+    linear-gradient(var(--stroke), var(--stroke)) 100% 0 / 2px 100% no-repeat,
+    linear-gradient(var(--stroke), var(--stroke)) 0 50% / 100% 1px no-repeat;
+  transform-origin: left;
+}
+
+/* Projetos em destaque */
+
+.ticket + .ticket {
+  margin-top: clamp(4.5rem, 10vw, 8rem);
+}
+
+.ticket-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+}
+
+.ticket-head h3 {
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+}
+
+.status {
+  padding: 0.125rem 0.75rem;
+  border: 1px solid var(--stroke);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.ticket-lead {
+  width: fit-content;
+  max-width: 40rem;
+  margin-top: 0.75rem;
+  color: var(--text);
+  font-size: 1.1875rem;
+  background: var(--bg);
+}
+
+.ticket-body {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.figure {
+  min-width: 0;
+}
+
+.fullset .figure {
+  order: -1;
+  width: 100%;
+  max-width: 27rem;
+  margin-inline: auto;
+}
+
+/* O chamado, do problema ao resultado. */
+.trail {
+  border: 1px solid var(--stroke);
+  background: var(--bg);
+}
+
+.trail > div {
+  padding: 1rem 1.25rem 1.125rem;
+}
+
+.trail > div + div {
+  border-top: 1px solid var(--grid-major);
+}
+
+.trail dt {
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.trail > .outcome {
+  border-top: 2px solid var(--stroke);
+  background: var(--grid-fine);
+}
+
+.outcome dd {
+  color: var(--text);
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.link-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.375rem 1.125rem;
+  border: 1px solid var(--mark);
+  background: var(--bg);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.link-row a:hover {
+  background: var(--mark);
+  color: var(--bg);
+}
+
+.link-row a:active {
+  transform: translateY(1px);
+}
+
+.note {
+  align-self: start;
+  padding: 1rem 1.25rem 1.125rem;
+  border-left: 2px solid var(--stroke);
+  background: var(--bg);
+}
+
+.note h4 {
+  margin-bottom: 0.375rem;
+  font-size: 1.25rem;
+}
+
+/* Vista explodida: as peças se afastam quando o projeto recebe atenção. */
+.level {
+  transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.fullset:hover .level,
+.fullset:focus-within .level {
+  translate: 0 var(--lift);
+}
+
+.ticket:hover .link,
+.ticket:focus-within .link {
+  stroke-dashoffset: -60;
+}
+
+/* Troca de ambiente: os botões de rádio movem o seletor, o token e a gaveta. */
+.flow {
+  margin-top: 2rem;
+}
+
+.switch {
+  display: none;
+  min-width: 0;
+  border: 0;
+}
+
+.switch legend {
+  padding: 0;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.switch label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 1rem 0.25rem 0.75rem;
+  border: 1px solid var(--stroke);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.switch label:hover {
+  border-color: var(--mark);
+}
+
+.switch input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--mark);
+}
+
+.flow-wide {
+  display: none;
+}
+
+.flow-narrow {
+  max-width: 27rem;
+  margin: 1.5rem auto 0;
+}
+
+.pointer {
+  transform: rotate(-50deg);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.state {
+  display: none;
+}
+
+.state.env-a {
+  display: block;
+}
+
+.drawer {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.drawer .solid {
+  stroke-dasharray: 4 4;
+}
+
+.drawer.env-a {
+  transform: translateX(-16px);
+}
+
+.drawer.env-a .solid {
+  fill: var(--grid-major);
+  stroke: var(--text);
+  stroke-dasharray: none;
+}
+
+.drawer.env-a text,
+.drawing .env-label.env-a,
+.drawing text.state {
+  fill: var(--text);
+  font-weight: 600;
+}
+
+@supports selector(:has(*)) {
+  .switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .switch legend {
+    margin-bottom: 0.5rem;
+  }
+
+  .flow:has(#env-b:checked) .pointer {
+    transform: rotate(0deg);
+  }
+
+  .flow:has(#env-c:checked) .pointer {
+    transform: rotate(50deg);
+  }
+
+  .flow:not(:has(#env-a:checked)) .state.env-a {
+    display: none;
+  }
+
+  .flow:has(#env-b:checked) .state.env-b,
+  .flow:has(#env-c:checked) .state.env-c {
+    display: block;
+  }
+
+  .flow:not(:has(#env-a:checked)) .drawer.env-a {
+    transform: none;
+  }
+
+  .flow:not(:has(#env-a:checked)) .drawer.env-a .solid {
+    fill: var(--bg);
+    stroke: var(--stroke);
+    stroke-dasharray: 4 4;
+  }
+
+  .flow:not(:has(#env-a:checked)) .drawer.env-a text,
+  .flow:not(:has(#env-a:checked)) .env-label.env-a {
+    fill: var(--text-soft);
+    font-weight: 400;
+  }
+
+  .flow:has(#env-b:checked) .drawer.env-b,
+  .flow:has(#env-c:checked) .drawer.env-c {
+    transform: translateX(-16px);
+  }
+
+  .flow:has(#env-b:checked) .drawer.env-b .solid,
+  .flow:has(#env-c:checked) .drawer.env-c .solid {
+    fill: var(--grid-major);
+    stroke: var(--text);
+    stroke-dasharray: none;
+  }
+
+  .flow:has(#env-b:checked) .drawer.env-b text,
+  .flow:has(#env-b:checked) .env-label.env-b,
+  .flow:has(#env-c:checked) .drawer.env-c text,
+  .flow:has(#env-c:checked) .env-label.env-c {
+    fill: var(--text);
+    font-weight: 600;
+  }
+}
+
+/* Outros projetos: detalhes ampliados, ligados por linha de chamada. */
+
+.project-list {
+  display: grid;
+  gap: 3rem;
+}
+
+.project-list > li {
+  display: grid;
+  gap: 1rem;
+}
+
+.project-list > li > div {
+  background: var(--bg);
+}
+
+.glyph {
+  width: 7.5rem;
+}
+
+.project-list h3 {
+  font-size: 1.625rem;
+}
+
+.project-list p {
+  margin-top: 0.5rem;
+}
+
+.project-list .link-row {
+  margin-top: 1rem;
+}
+
+/* Trajetória */
+
+.history {
+  display: grid;
+  gap: 3rem;
+}
+
+.history h3 {
+  font-size: 1.75rem;
+}
+
+.timeline {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+/* A cota ao lado marca a duração de cada período. */
+.timeline > li {
+  position: relative;
+  padding: 0 0 0.25rem 1.75rem;
+}
+
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 13px;
+  background:
+    linear-gradient(var(--mark), var(--mark)) 50% 0 / 100% 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) 50% 100% / 100% 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) 50% 50% / 1.5px 100% no-repeat;
+}
+
+.timeline > .span-courses::before {
+  display: none;
+}
+
+/* Só há data de conclusão: marca o ponto, sem sugerir duração. */
+.timeline > .span-machining::before {
+  background: linear-gradient(var(--mark), var(--mark)) 0 0 / 100% 2px no-repeat;
+}
+
+.timeline > li > * {
+  background: var(--bg);
+}
+
+.timeline h4 {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.period {
+  color: var(--stroke);
+}
+
+.timeline ul {
+  margin-top: 0.375rem;
+  padding-left: 1.125rem;
+  list-style: square;
+}
+
+.timeline li li::marker {
+  color: var(--stroke);
+}
+
+.year-axis {
+  display: none;
+}
+
+/* Habilidades: lista de peças, com linha de chamada entre item e uso. */
+
+.skills {
+  display: grid;
+  gap: 3.5rem;
+}
+
+.skills h3 {
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+}
+
+.skills dt {
+  color: var(--text);
+}
+
+.main-skills dl {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.main-skills dt {
+  font-size: clamp(1.375rem, 1.1rem + 1.4vw, 2.125rem);
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+.main-skills dd {
+  margin-top: 0.25rem;
+}
+
+.also dl {
+  border: 1px solid var(--stroke);
+  background: var(--bg);
+}
+
+.also dl > div {
+  padding: 0.625rem 1rem;
+}
+
+.also dl > div:nth-child(even) {
+  background: var(--grid-fine);
+}
+
+.also dt {
+  font-weight: 500;
+}
+
+/* Contato: fecha a prancha com outra moldura. */
+
+.contact {
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+.contact > p,
+.contact > .contact-list {
+  background: var(--bg);
+}
+
+.contact > p {
+  width: fit-content;
+  max-width: 38rem;
+}
+
+.contact .contact-list {
+  width: 100%;
+  margin-top: 1.5rem;
+  border: 2px solid var(--stroke);
+  outline: 1px solid var(--stroke);
+  outline-offset: 5px;
+}
+
+.contact .contact-list li {
+  padding: 0.75rem 1.25rem;
+}
+
+.contact .contact-list li + li {
+  border-top: 1px solid var(--stroke);
+}
+
+.contact .contact-list li:first-child a {
+  color: var(--text);
+  font-size: clamp(1.25rem, 5.4vw, 4rem);
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+.contact .contact-list li:first-child a:hover {
+  color: var(--mark);
+}
+
+.contact .print-tip {
+  margin-top: 1.75rem;
+}
+
+/* Página 404 */
+
+.not-found {
+  display: grid;
+  gap: 1.5rem;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: 2rem;
+}
+
+.not-found h1 {
+  font-size: clamp(2.5rem, 1.5rem + 5vw, 5.5rem);
+  font-weight: 300;
+}
+
+.break-line {
+  max-width: 40rem;
+}
+
+.not-found .link-row {
+  margin-top: 0.75rem;
+}
+
+@media screen and (min-width: 40rem) {
+  .site-nav ul {
+    display: flex;
+    column-gap: 2rem;
+  }
+
+  .intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .nameplate,
+  .summary {
+    grid-column: 1 / -1;
+  }
+
+  .part {
+    display: block;
+    align-self: end;
+  }
+
+  .project-list > li {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .also dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .also dl > div:nth-child(even) {
+    background: none;
+  }
+
+  .also dl > div:nth-child(4n + 1),
+  .also dl > div:nth-child(4n + 2) {
+    background: var(--grid-fine);
+  }
+
+  .contact .contact-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact .contact-list li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .contact .contact-list li:last-child {
+    border-left: 1px solid var(--stroke);
+  }
+}
+
+@media screen and (min-width: 60rem) {
+  .intro {
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 22rem) 21rem;
+    grid-template-rows: auto auto;
+    gap: 2rem;
+  }
+
+  .intro-text {
+    align-self: end;
+    padding-bottom: var(--pad);
+  }
+
+  .part {
+    padding-bottom: var(--pad);
+  }
+
+  /* Encaixado no canto inferior direito da moldura. */
+  .summary > div {
+    padding-left: 1rem;
+  }
+
+  .summary {
+    grid-column: auto;
+    align-self: end;
+    margin-left: 0;
+    border-left: 2px solid var(--stroke);
+  }
+
+  /* Fullset: texto à esquerda, vista explodida acompanhando à direita. */
+  .fullset .ticket-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    gap: 4rem;
+  }
+
+  .fullset .figure {
+    order: 0;
+    max-width: none;
+    margin-top: -5rem;
+  }
+
+  .exploded text {
+    font-size: 14px;
+  }
+
+  .exploded .big {
+    font-size: 17px;
+  }
+
+  /* Controle Financeiro: desenho na largura toda e o chamado em quatro colunas. */
+  .flow-wide {
+    display: block;
+    margin-top: 1rem;
+  }
+
+  .flow-narrow {
+    display: none;
+  }
+
+  .finance .trail {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .finance .trail > div {
+    border-top: 0;
+  }
+
+  .finance .trail > div + div {
+    border-left: 1px solid var(--stroke);
+  }
+
+  .finance .ticket-body {
+    gap: 1.5rem;
+  }
+
+  .finance .note {
+    max-width: 40rem;
+  }
+
+  .project-list {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 3.5rem 4rem;
+  }
+
+  .project-list > li:first-child {
+    grid-row: span 2;
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+
+  .project-list > li:first-child .glyph {
+    width: 14rem;
+  }
+
+  .project-list > li:first-child h3 {
+    font-size: 2.25rem;
+  }
+
+  .skills {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 4rem;
+  }
+}
+
+/* Eixo de tempo: cada linha da grade é um semestre, de hoje (em cima) até 2015. */
+@supports (grid-template-rows: subgrid) {
+  @media screen and (min-width: 60rem) {
+    .history {
+      grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1fr);
+      grid-template-rows: auto repeat(24, minmax(2.25rem, auto)) auto;
+      gap: 0;
+    }
+
+    .history > div {
+      display: grid;
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+    }
+
+    .work {
+      grid-column: 1;
+    }
+
+    .year-axis {
+      grid-column: 2;
+      position: relative;
+    }
+
+    .education {
+      grid-column: 3;
+    }
+
+    .history h3 {
+      grid-row: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .work h3 {
+      text-align: right;
+    }
+
+    .timeline {
+      display: grid;
+      grid-row: 2 / -1;
+      grid-template-rows: subgrid;
+      gap: 0;
+      margin: 0;
+    }
+
+    .timeline > li {
+      padding: 0.25rem 0 1.25rem 2rem;
+    }
+
+    .work .timeline > li {
+      padding: 0.25rem 2rem 1.25rem 0;
+    }
+
+    .work .timeline > li::before {
+      left: auto;
+      right: 0;
+    }
+
+    .span-linx { grid-row: 1 / 11; }
+    .span-metha { grid-row: 11 / 16; }
+    .span-mtf { grid-row: 16 / 24; }
+    .span-degree { grid-row: 1 / 7; }
+    .span-informatics { grid-row: 14 / 20; }
+    .span-machining { grid-row: 24 / 25; }
+    .span-courses { grid-row: 25; }
+
+    .timeline > .span-courses {
+      padding-top: 1.25rem;
+    }
+
+    .year-axis::before {
+      content: "";
+      grid-row: 2 / 26;
+      grid-column: 1;
+      justify-self: center;
+      width: 2px;
+      background: var(--stroke);
+      transform-origin: top;
+    }
+
+    .year-axis span {
+      grid-row: var(--row);
+      grid-column: 1;
+      align-self: end;
+      justify-self: center;
+      padding: 0 0.5rem;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9375rem;
+      line-height: 1.5rem;
+      translate: 0 50%;
+    }
+
+    .year-axis .now {
+      grid-row: 1;
+      font-weight: 600;
+    }
+  }
+}
+
+/* Movimento: só reforça o desenho. Sem suporte ou com movimento reduzido, tudo já está completo. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: view()) {
+    .section > h2::after {
+      animation: draw-across linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+
+    .year-axis::before {
+      animation: draw-down linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 0%;
+    }
+
+    .fullset .figure {
+      view-timeline: --exploded block;
+    }
+
+    .fullset .level {
+      animation: explode linear both;
+      animation-timeline: --exploded;
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+
+@keyframes draw-across {
+  from { transform: scaleX(0); }
+}
+
+@keyframes draw-down {
+  from { transform: scaleY(0); }
+}
+
+@keyframes explode {
+  from { transform: translateY(var(--pull)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Impressão: currículo em A4, papel branco, sem malha e sem desenhos. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+    --grid-fine: #fff;
+    --grid-major: #b9c8cc;
+    --stroke: #3b555d;
+    --text: #10262d;
+    --text-soft: #1f363d;
+    --mark: #0c3d4b;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html,
+  body {
+    background: #fff;
+  }
+
+  body {
+    font-size: 9.25pt;
+    line-height: 1.35;
+  }
+
+  .wrap {
+    max-width: none;
+    padding: 0;
+  }
+
+  .skip-link,
+  .site-nav,
+  .drawing,
+  .figure,
+  .contact,
+  .role::before,
+  .role::after,
+  .section > h2::after,
+  .timeline > li::before {
+    display: none;
+  }
+
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .contact-list a,
+  .link-row a {
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .intro {
+    grid-template-columns: 1.5fr 1fr;
+    gap: 4pt 16pt;
+    min-height: 0;
+    padding: 0 0 8pt;
+    border: 0;
+    outline: 0;
+    background: none;
+  }
+
+  .nameplate {
+    grid-column: 1 / -1;
+  }
+
+  .intro h1 {
+    font-size: 26pt;
+    font-weight: 400;
+  }
+
+  .role {
+    margin: 2pt 0 0;
+    padding: 0;
+    border: 0;
+    font-size: 12.5pt;
+  }
+
+  .hook {
+    max-width: none;
+    font-size: 9.5pt;
+  }
+
+  .contact-list {
+    margin-top: 4pt;
+  }
+
+  .summary {
+    display: block;
+    margin: 0;
+    border-top-width: 1pt;
+  }
+
+  .summary > div,
+  .summary > div:nth-child(n) {
+    display: grid;
+    grid-template-columns: 58pt 1fr;
+    padding: 1.5pt 0;
+    border: 0;
+  }
+
+  .summary dt {
+    font-size: inherit;
+  }
+
+  .section {
+    padding: 9pt 0 0;
+  }
+
+  .section > h2 {
+    margin-bottom: 5pt;
+    padding-bottom: 2pt;
+    border-bottom: 0.75pt solid var(--stroke);
+    font-size: 14pt;
+    font-weight: 500;
+  }
+
+  .ticket + .ticket {
+    margin-top: 8pt;
+  }
+
+  .ticket-head h3,
+  .project-list h3,
+  .history h3,
+  .skills h3 {
+    margin-bottom: 1pt;
+    font-size: 11pt;
+    font-weight: 600;
+  }
+
+  .status {
+    padding: 0;
+    border: 0;
+  }
+
+  .ticket-lead {
+    max-width: none;
+    margin-top: 1pt;
+    font-size: inherit;
+  }
+
+  .ticket-body {
+    display: block;
+    margin-top: 3pt;
+  }
+
+  .trail {
+    border: 0;
+  }
+
+  .trail > div,
+  .trail > .outcome {
+    display: grid;
+    grid-template-columns: 58pt 1fr;
+    padding: 0 0 1.5pt;
+    border: 0;
+    break-inside: avoid;
+  }
+
+  .trail > div + div {
+    border: 0;
+  }
+
+  .trail dt {
+    font-size: inherit;
+    font-weight: 600;
+    line-height: inherit;
+  }
+
+  .link-row {
+    display: block;
+    margin-top: 1pt;
+  }
+
+  .link-row a {
+    display: block;
+  }
+
+  /* No papel, o endereço precisa aparecer por extenso. */
+  .link-row a::after {
+    content: ": " attr(href);
+  }
+
+  .note {
+    margin-top: 2pt;
+    padding: 0;
+    border: 0;
+  }
+
+  .note h4 {
+    display: none;
+  }
+
+  .project-list,
+  .project-list > li {
+    display: block;
+  }
+
+  .project-list > li + li {
+    margin-top: 4pt;
+  }
+
+  .project-list p,
+  .project-list .link-row {
+    margin-top: 0;
+  }
+
+  .history {
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18pt;
+  }
+
+  .timeline {
+    gap: 5pt;
+    margin-top: 2pt;
+  }
+
+  .timeline > li {
+    padding: 0;
+  }
+
+  .timeline h4 {
+    font-size: 9pt;
+    font-weight: 600;
+  }
+
+  .timeline ul {
+    margin-top: 0;
+    padding-left: 10pt;
+  }
+
+  .timeline > li,
+  .project-list > li,
+  .skills dl > div {
+    break-inside: avoid;
+  }
+
+  .skills {
+    grid-template-columns: 1fr 1.4fr;
+    gap: 18pt;
+  }
+
+  .main-skills dl,
+  .also dl {
+    display: grid;
+    gap: 3pt 12pt;
+    border: 0;
+  }
+
+  .also dl {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .also dl > div {
+    padding: 0;
+  }
+
+  .main-skills dt,
+  .also dt {
+    font-size: inherit;
+    font-weight: 600;
+    line-height: inherit;
+  }
+
+  .main-skills dd {
+    margin: 0;
+  }
+}
