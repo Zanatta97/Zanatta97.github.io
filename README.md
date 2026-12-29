@@ -2,11 +2,11 @@
 
 Site-currículo bilíngue (pt-BR e inglês) de Samuel Zanatta, desenvolvedor back-end .NET.
 
-**Situação:** páginas criadas, ainda não publicadas.
+**Situação:** no ar em <https://zanatta97.github.io/>.
 
 ## Stack
 
-HTML e CSS puros, sem build e sem dependências. Hospedagem prevista no GitHub Pages: <https://zanatta97.github.io/>.
+HTML e CSS puros, sem build e sem dependências. Hospedagem no GitHub Pages, a partir da branch `main`.
 
 ## Estrutura
 
